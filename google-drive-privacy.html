@@ -72,7 +72,7 @@
                 Data security is maintained at every step of the sync process:
             </p>
             <ol style="margin-left: 20px; margin-bottom: 16px;">
-                <li><b>On-Device Payload Generation:</b> Cycle dates, period durations, flow levels, pain scores, symptoms, and remedies are compiled into a JSON structure.</li>
+                <li><b>On-Device Payload Generation:</b> Cycle dates, period durations, flow levels, pain scores, symptoms, remedies, and preferences are compiled into a JSON structure. <b>Offline Care Chat history and optional AI API keys are strictly excluded and never uploaded.</b></li>
                 <li><b>Hardware Key AES-256-GCM Encryption:</b> The JSON payload is encrypted locally using Android KeyStore Master Keys (`AES/GCM/NoPadding`).</li>
                 <li><b>Direct Sync:</b> The resulting cipher text payload is transmitted directly over HTTPS to Google Drive servers. Unencrypted health data never touches network sockets.</li>
                 <li><b>Local Decryption:</b> Only the MS Sister app running on the user's device (with access to the device's KeyStore secret key) can decrypt and parse the payload.</li>
@@ -161,7 +161,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 MS Sister (Mukesh). Package: com.mukesh.mssister • Contact: <a href="mailto:contact.dostified@gmail.com" style="color: var(--primary-rose-light);">contact.dostified@gmail.com</a></p>
+                <p>&copy; 2026 MS Sister (Mukesh). Package: com.mukesh.mssister • Contact: <a href="mailto:contact.dostified@gmail.com" style="color: var(--primary-rose-light);">contact.dostified@gmail.com</a></p>
                 <p style="margin-top: 6px;"><a href="javascript:void(0)" onclick="openSocialModal()" style="color: var(--primary-rose-light); text-decoration: underline;">🌐 View Developed by Mukesh Social Media Dialog</a></p>
             </div>
         </div>

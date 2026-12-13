@@ -33,7 +33,7 @@
     <div class="legal-header">
         <div class="container">
             <h1>Privacy Policy</h1>
-            <p>Effective Date: January 1, 2025 • Package: <code>com.mukesh.mssister</code></p>
+            <p>Effective Date: December 13, 2026 • Package: <code>com.mukesh.mssister</code></p>
         </div>
     </div>
 
@@ -41,85 +41,99 @@
     <div class="container">
         <div class="legal-content">
             <div class="highlight-box">
-                <b>Summary:</b> MS Sister is built on a <b>Zero-Server, Zero-Telemetry Architecture</b>. Your intimate menstrual cycle data, symptom logs, and medical notes are stored exclusively on your device using hardware-backed AES-256-GCM encryption. When you enable cloud backup, your data is synced directly to your personal Google Drive storage. We do not collect, sell, or view your health records.
+                <b>Summary:</b> MS Sister is built on a <b>Zero-Server, Privacy-First Architecture</b>. Your menstrual cycle dates, daily symptom logs, offline Care Chat conversations, and API keys are stored locally on your device using hardware-backed AES-256-GCM encryption. Care Chat conversations remain strictly offline on your device and are never backed up to Google Drive or developer servers. If you voluntarily enable an optional external AI API key, chat prompts and your cycle/profile summary are shared directly with the specific AI provider you select.
             </div>
 
             <h2>1. Introduction</h2>
             <p>
-                This Privacy Policy describes how <b>MS Sister</b> ("we", "us", "our", or "the App"), developed by <b>Mukesh</b> (Package Name: <code>com.mukesh.mssister</code>), handles your information when you use our mobile application. Your privacy is fundamental to our mission. We believe intimate health records belong solely to you.
+                This Privacy Policy describes how <b>MS Sister</b> ("we", "us", "our", or "the App"), developed by <b>Mukesh</b> (Package Name: <code>com.mukesh.mssister</code>), handles your information when you use our mobile application. By agreeing to our Terms & Conditions and Privacy Policy upon app launch, you acknowledge these data practices.
             </p>
 
-            <h2>2. Data Collection & Usage</h2>
+            <h2>2. Data Collection, Local Storage & Offline Chats</h2>
             <p>
-                MS Sister is designed to operate locally on your Android device.
+                MS Sister operates locally on your Android device without any developer backend database:
             </p>
             <ul>
-                <li><b>Personal Health Data:</b> Your cycle start dates, period durations, symptom logs, flow intensity levels, pain scores, pain locations, moods, physical symptoms, and doctor notes are stored locally on your device in EncryptedSharedPreferences.</li>
-                <li><b>No Third-Party Analytics / Telemetry:</b> We do not track your app activity, sell data to advertisers, or utilize third-party telemetry tools.</li>
-                <li><b>Account Information:</b> If you choose to sign in with your Google account, we retrieve your email address solely to establish identity for Google Drive authorization and display your profile. You can mask your email display on screen at any time within the Settings tab.</li>
+                <li><b>Personal Health Data:</b> Cycle start/end dates, period durations, flow intensity levels, pain scores, pain locations, moods, physical symptoms, remedies, medications, doctor notes, and sister profile information (name, birth date/year, optional avatar) are stored locally in hardware-encrypted <code>EncryptedSharedPreferences</code>.</li>
+                <li><b>Offline-Only Care Chat History:</b> All Care Chat sessions remain strictly offline on your device inside encrypted local storage. Chat history is never uploaded to developer servers, never included in Google Drive backups, and excluded from Android OS cloud backups.</li>
+                <li><b>No Third-Party Ads or Analytics Telemetry:</b> We do not track your app activity, serve targeted behavioral health advertising, or sell your health data.</li>
+                <li><b>Account Information:</b> Signing in with Google retrieves your name, email address, and profile photo solely for account identity and optional Google Drive AppData backup. You may mask your email display inside Settings at any time.</li>
             </ul>
 
-            <h2>3. Google Drive Integration & Google OAuth Scopes</h2>
+            <h2>3. Optional External AI Integration & Data Sharing</h2>
+            <div class="highlight-box" style="border-left-color: #E65100; background: #FFF8F0;">
+                <b>Important AI Data-Sharing Notice:</b><br>
+                By default, Care Chat runs <b>100% offline</b> using curated educational health references (ACOG, WHO, NHS, CDC) with zero internet transmission. External AI support is turned <b>OFF</b> by default.
+            </div>
             <p>
-                MS Sister provides an optional feature allowing users to back up and restore their health data across devices using their personal Google Drive storage.
+                If you voluntarily open Care Chat Settings, add your own API key (Bring Your Own Key), and enable an external AI provider (<b>Google Gemini</b>, <b>OpenAI ChatGPT</b>, <b>Anthropic Claude</b>, <b>Groq</b>, or <b>OpenRouter</b>):
+            </p>
+            <ul>
+                <li><b>Data Shared With Your Selected Provider:</b> Your chat questions, recent conversation context in that session, and relevant MS Sister app data (profile name/age, cycle predictions, logged period history, and daily symptom logs needed for cycle analysis and personalized answers) are transmitted over encrypted HTTPS <b>directly from your device to the third-party AI provider you selected</b>.</li>
+                <li><b>Third-Party Provider Policies:</b> Any data transmitted to your chosen AI provider is governed by that provider's Privacy Policy and Terms of Service. Please review your chosen provider's terms and avoid entering personal details you do not wish processed by that provider.</li>
+                <li><b>Local API Key Security:</b> Your AI API keys are stored strictly on-device using <code>EncryptedSharedPreferences</code>, are never backed up to Google Drive or cloud storage, and are never accessible to the developer.</li>
+                <li><b>In-App Controls & Content Reporting:</b> You can switch back to <b>Verified Offline Care</b>, disable AI, delete any saved API key, or flag/report inaccurate or unsafe AI replies directly inside Care Chat at any time.</li>
+            </ul>
+
+            <h2>4. Google Drive Integration & Google OAuth Scopes</h2>
+            <p>
+                MS Sister provides an optional encrypted backup and restore feature using your personal Google Drive storage.
             </p>
 
             <h3>Scope Requested</h3>
             <p>
-                The app requests access to the Google Drive API using restricted access scopes (such as <code>https://www.googleapis.com/auth/drive.appdata</code> or <code>drive.file</code>).
+                The app requests access to the Google Drive API using the restricted scope <code>https://www.googleapis.com/auth/drive.appdata</code>.
             </p>
 
             <h3>How Drive Data is Synced</h3>
             <ol style="margin-left: 20px; margin-bottom: 16px;">
-                <li>Before syncing, MS Sister packages your cycle and symptom records into a JSON payload.</li>
+                <li>Before syncing, MS Sister packages only your profiles, cycle records, daily logs, and app preferences into a JSON payload. <b>Chat history and AI API keys are never included.</b></li>
                 <li>The payload is encrypted on your phone using <b>Android KeyStore AES-256-GCM</b> hardware encryption.</li>
-                <li>The encrypted payload is uploaded directly via secure HTTPS to your personal, private Google Drive storage space.</li>
-                <li>When restoring data on a new device, the encrypted file is fetched directly from your Google Drive and decrypted locally.</li>
+                <li>The encrypted payload is uploaded directly via HTTPS to your personal, hidden Google Drive App Data folder.</li>
+                <li>When restoring data, the encrypted backup is fetched directly from your Drive and decrypted locally without overwriting local offline chat history.</li>
             </ol>
 
             <div class="highlight-box" style="border-left-color: #4285F4; background: #F4F8FF;">
                 <b>Official Google Limited Use Disclosure:</b><br>
-                MS Sister's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener" style="color: #1A73E8; font-weight: bold;">Google API Services User Data Policy</a>, including the <b>Limited Use requirements</b>.<br><br>
+                MS Sister's use and transfer to any other app of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener" style="color: #1A73E8; font-weight: bold;">Google API Services User Data Policy</a>, including the <b>Limited Use requirements</b>.<br><br>
                 Specifically:
                 <ul style="margin-top: 8px; margin-bottom: 0;">
-                    <li>Google Drive data is never transmitted to MS Sister servers (we have no external backend database).</li>
-                    <li>Google Drive data is never used for serving advertisements, marketing, or behavioral tracking.</li>
-                    <li>Google Drive data is never shared with third parties or used for artificial intelligence/machine learning model training.</li>
+                    <li>Google Drive data is never transmitted to MS Sister developer servers (we maintain no backend database).</li>
+                    <li>Google Drive data is never used for advertisements, marketing, or behavioral profiling.</li>
+                    <li>Google Drive data is never shared with third parties or used for machine learning model training.</li>
                 </ul>
             </div>
 
-            <h2>4. Security & Encryption</h2>
+            <h2>5. Security, Permissions & Doctor Reports</h2>
             <p>
-                We employ industry-leading security practices to safeguard your data:
+                We apply strict on-device safeguards and request permissions only when needed for core user features:
             </p>
             <ul>
-                <li><b>Hardware-Backed AES-256-GCM Encryption:</b> Master keys are generated and stored securely inside the Android KeyStore System.</li>
-                <li><b>EncryptedSharedPreferences:</b> Local settings and cycle metrics are encrypted before being written to storage.</li>
-                <li><b>Biometric & PIN Lock:</b> You can protect app access using fingerprint, face recognition, or custom PIN locking.</li>
-                <li><b>Stealth Launcher Icons:</b> You can switch between 3 discreet launcher icons on your home screen to conceal the app's identity.</li>
+                <li><b>Hardware-Backed AES-256-GCM Encryption & App Lock:</b> All stored records use Android KeyStore AES-256-GCM encryption, optional Biometric lock, and discreet launcher icons.</li>
+                <li><b>Alerts & Screen Overlay Permissions:</b> Optional permissions for Notifications (<code>POST_NOTIFICATIONS</code>), Screen Pop-Ups (<code>SYSTEM_ALERT_WINDOW</code>), Full-Screen Reminders (<code>USE_FULL_SCREEN_INTENT</code>), and Alarms (<code>SCHEDULE_EXACT_ALARM</code>) are used strictly to deliver cycle alerts, pre-period nutrition reminders, and celebration pop-ups you configure.</li>
+                <li><b>Doctor PDF Report Generation:</b> A4 PDF reports are generated locally on your device cache and remain private unless you manually print, save to Downloads, or share them.</li>
             </ul>
 
-            <h2>5. Doctor PDF Report Generation</h2>
+            <h2>6. Medical Disclaimer</h2>
             <p>
-                The PDF Doctor Report feature generates an A4 PDF document locally on your device cache directory. This file remains on your phone until you manually export, print, or share it with your gynecologist or healthcare provider.
+                MS Sister is intended strictly for personal wellness tracking and educational purposes. Cycle forecasts, offline Care Chat guidance, optional AI replies, and PDF reports do not constitute medical advice, diagnosis, treatment, or contraception. Always consult a qualified doctor or gynecologist for medical concerns.
             </p>
 
-            <h2>6. User Data Control & Deletion</h2>
+            <h2>7. User Data Control & Deletion</h2>
             <p>
                 You retain complete ownership and control over your data:
             </p>
             <ul>
-                <li><b>Local Data Deletion:</b> Clearing app data or uninstalling the app permanently erases all locally stored health records.</li>
-                <li><b>Google Drive Deletion:</b> You can delete your encrypted backup file directly from your Google Drive account under "Manage Apps" settings at any time.</li>
-                <li><b>Revoking OAuth Access:</b> You can revoke MS Sister's access to your Google Account at any time via your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Security Page</a>.</li>
+                <li><b>Local Deletion:</b> Delete individual profiles, PDF reports, chat sessions, or API keys inside the app, or clear app data/uninstall to permanently erase all local records.</li>
+                <li><b>Google Drive Deletion & OAuth Revocation:</b> Delete encrypted app backups via <b>Google Drive &gt; Settings &gt; Manage Apps</b> or revoke OAuth access at any time on your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Security Page</a>.</li>
             </ul>
 
-            <h2>7. Children's Privacy</h2>
+            <h2>8. Children's Privacy & Age Requirements</h2>
             <p>
-                MS Sister is not directed at children under the age of 13. We do not knowingly collect personal information from children.
+                MS Sister is not directed at children under the age of 13, and we do not knowingly collect personal data from children under 13. Users who voluntarily add third-party AI API keys must also meet the minimum age requirements (typically 18+ or regional legal age) mandated by their selected AI API provider.
             </p>
 
-            <h2>8. Contact Us</h2>
+            <h2>9. Contact Us</h2>
             <p>
                 If you have questions regarding this Privacy Policy or Google Drive data practices, please contact us at:
             </p>
@@ -177,7 +191,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 MS Sister (Mukesh). Package: com.mukesh.mssister • Contact: <a href="mailto:contact.dostified@gmail.com" style="color: var(--primary-rose-light);">contact.dostified@gmail.com</a></p>
+                <p>&copy; 2026 MS Sister (Mukesh). Package: com.mukesh.mssister • Contact: <a href="mailto:contact.dostified@gmail.com" style="color: var(--primary-rose-light);">contact.dostified@gmail.com</a></p>
                 <p style="margin-top: 6px;"><a href="javascript:void(0)" onclick="openSocialModal()" style="color: var(--primary-rose-light); text-decoration: underline;">🌐 View Developed by Mukesh Social Media Dialog</a></p>
             </div>
         </div>
