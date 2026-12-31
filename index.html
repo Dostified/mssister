@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MS Sister — Private Menstrual Health, Cycle Predictor & Doctor Reports</title>
-    <meta name="description" content="MS Sister is your private, end-to-end encrypted menstrual health companion. Track period cycles, predict ovulation, generate gynecological PDF reports, and sync directly to your private Google Drive.">
+    <meta name="description" content="MS Sister is your private menstrual health companion. Track period cycles, predict ovulation, generate gynecological PDF reports, and sync directly to your private Google Drive.">
     <link rel="icon" type="image/png" href="assets/mssister1.png">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -38,11 +38,11 @@
             <div class="hero-grid">
                 <div class="hero-content">
                     <div class="hero-badge">
-                        <span>🔒 100% Private & Zero-Server Architecture</span>
+                        <span>🔒 Private by design</span>
                     </div>
                     <h1 class="hero-title">Your Private, Intelligent <span>Menstrual Health</span> Sister</h1>
                     <p class="hero-subtitle">
-                        Empowering women with accurate cycle predictions, daily symptom logs, gynecologist PDF report exports, hardware-backed AES-256 encryption, and private Google Drive cloud sync.
+                        Empowering women with accurate cycle predictions, daily symptom logs, gynecologist PDF report exports, on-device AES-256 encryption, and private Google Drive cloud sync.
                     </p>
                     <div class="hero-buttons">
                         <!-- Play Store Download Link generated using package name: com.mukesh.mssister -->
@@ -92,7 +92,7 @@
             <div class="grid-3">
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">📅</div>
-                    <h3>Smart AI Cycle Predictor</h3>
+                    <h3>Cycle Predictor</h3>
                     <p>Calculates average cycle lengths and period durations to accurately forecast Menstrual, Follicular, Ovulation, and Luteal phases, alerting you to irregularities.</p>
                 </div>
 
@@ -110,15 +110,15 @@
 
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">🔒</div>
-                    <h3>Hardware Key Encryption</h3>
-                    <p>All cycle data is encrypted locally using Android KeyStore AES-256-GCM and EncryptedSharedPreferences. No unencrypted data is ever written to storage.</p>
+                    <h3>On-Device Encryption</h3>
+                    <p>Data stored on your phone is encrypted with an Android KeyStore AES-256-GCM key (EncryptedSharedPreferences).</p>
                 </div>
 
                 <div class="feature-card">
                     <div class="feature-icon-wrapper" style="background: none; padding: 0;">
                         <img src="assets/mssister1.png" alt="MS Sister Icon 1" style="width: 56px; height: 56px; border-radius: 14px;">
                     </div>
-                    <h3>Stealth Mode & Custom Icons</h3>
+                    <h3>Discreet Mode & Custom Icons</h3>
                     <p>Includes 3 official discreet app launcher icons and email masking to protect your privacy on your phone's home screen and settings.</p>
                     <div class="icon-switcher-grid">
                         <img src="assets/mssister1.png" alt="Icon 1" class="icon-thumb active" title="Default Icon (mssister1)">
@@ -156,7 +156,7 @@
                 </div>
 
                 <p style="font-size: 16px; color: var(--text-main); margin-bottom: 20px;">
-                    MS Sister utilizes the official Google Drive API to provide a zero-knowledge cloud backup solution. We believe intimate health data should remain strictly between you and your personal devices. Here is how our sync process works:
+                    MS Sister utilizes the official Google Drive API to provide an optional cloud backup. We believe intimate health data should remain strictly between you and your personal devices. Here is how our sync process works:
                 </p>
 
                 <div class="drive-steps">
@@ -164,7 +164,7 @@
                         <div class="step-num">1</div>
                         <h4 style="color: var(--deep-plum); margin-bottom: 8px;">On-Device Encryption</h4>
                         <p style="font-size: 14px; color: var(--text-muted);">
-                            Before any backup leaves your phone, MS Sister packages your cycle records and logs into a single payload encrypted with hardware-backed <b>AES-256-GCM</b> encryption.
+                            Before any backup leaves your phone, MS Sister packages your cycle records and logs into a single payload encrypted with <b>AES-256-GCM</b>.
                         </p>
                     </div>
 
@@ -178,9 +178,9 @@
 
                     <div class="drive-step-item">
                         <div class="step-num">3</div>
-                        <h4 style="color: var(--deep-plum); margin-bottom: 8px;">Zero Intermediate Server</h4>
+                        <h4 style="color: var(--deep-plum); margin-bottom: 8px;">Your data, your Drive</h4>
                         <p style="font-size: 14px; color: var(--text-muted);">
-                            MS Sister operates <b>without any backend database or intermediate app server</b>. Neither the developer (Mukesh) nor any third party ever receives, transmits, or sees your data.
+                            Your health backup goes from your phone to your own Google Drive and is never sent to the developer. The developer keeps only a small account and license record, and an AI reply if you report it.
                         </p>
                     </div>
 
@@ -267,48 +267,49 @@
             <div class="section-header">
                 <span class="section-tag">Transparent Pricing</span>
                 <h2 class="section-title">Simple Protection Passes</h2>
-                <p class="section-description">Core cycle tracking and Google Drive sync remain free forever. Support our independent development with optional protection passes.</p>
+                <p class="section-description">Cycle tracking, reminders, and Care Chat are free. Paid plans add doctor PDF reports, Google Drive backup, and automatic cloud sync.</p>
             </div>
 
             <div class="pricing-grid">
                 <div class="pricing-card">
-                    <h3 style="color: var(--deep-plum);">Free Care</h3>
-                    <div class="price">₹0</div>
-                    <p style="color: var(--text-muted); font-size: 14px;">Essential cycle tracking for everyone</p>
+                    <h3 style="color: var(--deep-plum);">Free</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Cycle tracking for everyone</p>
                     <ul class="pricing-features">
-                        <li>AI Cycle & Period Prediction</li>
-                        <li>Daily Symptom & Pain Logs</li>
-                        <li>AES-256 On-Device Encryption</li>
-                        <li>Google Drive Encrypted Backup</li>
+                        <li>Period and cycle tracking with predictions</li>
+                        <li>Daily logs, reminders and Care Chat</li>
+                        <li>Restore existing Google Drive backups</li>
                     </ul>
-                    <a href="https://play.google.com/store/apps/details?id=com.mukesh.mssister" target="_blank" rel="noopener" class="btn-secondary" style="width: 100%; justify-content: center;">Get Started Free</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.mukesh.mssister" target="_blank" rel="noopener" class="btn-secondary" style="width: 100%; justify-content: center;">Open in Google Play</a>
                 </div>
-
-                <div class="pricing-card popular">
-                    <span class="popular-tag">Most Popular</span>
-                    <h3 style="color: var(--primary-rose-dark);">Monthly Protection Pass</h3>
-                    <div class="price">₹20 <span style="font-size: 16px; font-weight: normal;">/ mo</span></div>
-                    <p style="color: var(--text-muted); font-size: 14px;">Ad-free & premium health reports</p>
-                    <ul class="pricing-features">
-                        <li>Everything in Free Care</li>
-                        <li>100% Ad-Free Experience</li>
-                        <li>Unlimited Gynecologist PDF Exports</li>
-                        <li>Custom Stealth App Icons</li>
-                    </ul>
-                    <a href="https://play.google.com/store/apps/details?id=com.mukesh.mssister" target="_blank" rel="noopener" class="btn-primary" style="width: 100%; justify-content: center;">Subscribe Monthly</a>
-                </div>
-
                 <div class="pricing-card">
-                    <h3 style="color: var(--deep-plum);">Yearly Protection Pass</h3>
-                    <div class="price">₹120 <span style="font-size: 16px; font-weight: normal;">/ yr</span></div>
-                    <p style="color: var(--text-muted); font-size: 14px;">Best value for annual wellness</p>
+                    <h3 style="color: var(--deep-plum);">Monthly</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Renews every month. Price shown in Google Play.</p>
                     <ul class="pricing-features">
-                        <li>Everything in Monthly Pass</li>
-                        <li>Save 50% compared to monthly</li>
-                        <li>Priority Customer Support</li>
-                        <li>All Future Premium Updates</li>
+                        <li>Everything in Free</li>
+                        <li>Doctor PDF reports</li>
+                        <li>Google Drive backup and automatic cloud sync</li>
                     </ul>
-                    <a href="https://play.google.com/store/apps/details?id=com.mukesh.mssister" target="_blank" rel="noopener" class="btn-secondary" style="width: 100%; justify-content: center;">Subscribe Yearly</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.mukesh.mssister" target="_blank" rel="noopener" class="btn-secondary" style="width: 100%; justify-content: center;">Open in Google Play</a>
+                </div>
+                <div class="pricing-card">
+                    <h3 style="color: var(--deep-plum);">Yearly</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Renews every year. Price shown in Google Play.</p>
+                    <ul class="pricing-features">
+                        <li>Everything in Free</li>
+                        <li>Doctor PDF reports</li>
+                        <li>Google Drive backup and automatic cloud sync</li>
+                    </ul>
+                    <a href="https://play.google.com/store/apps/details?id=com.mukesh.mssister" target="_blank" rel="noopener" class="btn-secondary" style="width: 100%; justify-content: center;">Open in Google Play</a>
+                </div>
+                <div class="pricing-card">
+                    <h3 style="color: var(--deep-plum);">Lifetime</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">One payment. Price shown in Google Play.</p>
+                    <ul class="pricing-features">
+                        <li>Everything in Free</li>
+                        <li>Doctor PDF reports</li>
+                        <li>Google Drive backup and automatic cloud sync</li>
+                    </ul>
+                    <a href="https://play.google.com/store/apps/details?id=com.mukesh.mssister" target="_blank" rel="noopener" class="btn-secondary" style="width: 100%; justify-content: center;">Open in Google Play</a>
                 </div>
             </div>
         </div>
@@ -324,7 +325,7 @@
                         <h3 style="margin-bottom: 0;">MS Sister</h3>
                     </div>
                     <p>
-                        Your trusted companion for menstrual health tracking, cycle prediction, gynecologist reports, and zero-knowledge Google Drive backup. Built with love and complete privacy.
+                        Your trusted companion for menstrual health tracking, cycle prediction, doctor reports, and optional Google Drive backup. Built with love and complete privacy.
                     </p>
                 </div>
 

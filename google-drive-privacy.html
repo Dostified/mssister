@@ -43,13 +43,7 @@
 
             <div class="highlight-box" style="border-left-color: #4285F4; background: #F4F8FF;">
                 <b>Google OAuth Verification Summary:</b><br>
-                MS Sister (Package Name: <code>com.mukesh.mssister</code>) uses the Google Drive API strictly for user-requested backup and restore of encrypted menstrual health data. MS Sister maintains a <b>zero-server architecture</b> — all data is encrypted on-device prior to transmission and uploaded directly to the user's personal, private Google Drive App Data folder. Neither the app developer nor any third party ever accesses, reads, or stores user data.
-            </div>
-
-            <h2>1. Why MS Sister Requests Google Drive Access</h2>
-            <p>
-                Menstrual health history is deeply personal. Traditional health apps store sensitive user data on centralized servers, creating privacy risks. MS Sister solves this by allowing users to back up their data directly to their own personal Google Drive storage space.
-            </p>
+                MS Sister (Package Name: <code>com.mukesh.mssister</code>) uses the Google Drive API strictly for user-requested backup and restore of encrypted menstrual health data. Health data is encrypted on your phone before upload and goes straight to your own private Google Drive App Data folder. Your Drive backup is never sent to the developer's servers. The developer keeps only a small account and license record (see the Privacy Policy).</p>
             <p>
                 Google Drive API permission is requested solely to:
             </p>
@@ -67,15 +61,15 @@
                 <li><b>Purpose:</b> Accessing only the application-specific private data folder (Application Data folder) created by MS Sister in the user's Google Drive. The app <b>cannot read or access any other files or folders</b> in the user's Google Drive.</li>
             </ul>
 
-            <h2>3. End-to-End Local Encryption Mechanism</h2>
+            <h2>3. Backup Encryption</h2>
             <p>
                 Data security is maintained at every step of the sync process:
             </p>
             <ol style="margin-left: 20px; margin-bottom: 16px;">
                 <li><b>On-Device Payload Generation:</b> Cycle dates, period durations, flow levels, pain scores, symptoms, remedies, and preferences are compiled into a JSON structure. <b>Offline Care Chat history and optional AI API keys are strictly excluded and never uploaded.</b></li>
-                <li><b>Hardware Key AES-256-GCM Encryption:</b> The JSON payload is encrypted locally using Android KeyStore Master Keys (`AES/GCM/NoPadding`).</li>
+                <li><b>AES-256-GCM:</b> The backup is encrypted with AES-256-GCM on your phone before upload, with a key the app derives from your account email. It is kept in a hidden app folder in your own Google Drive, so your Google Account is what protects it. It is not end-to-end encryption with a password only you know.</li>
                 <li><b>Direct Sync:</b> The resulting cipher text payload is transmitted directly over HTTPS to Google Drive servers. Unencrypted health data never touches network sockets.</li>
-                <li><b>Local Decryption:</b> Only the MS Sister app running on the user's device (with access to the device's KeyStore secret key) can decrypt and parse the payload.</li>
+                <li><b>Restore:</b> MS Sister downloads the file and decrypts it on your phone after you sign in with the same Google account.</li>
             </ol>
 
             <h2>4. Compliance with Google API Services User Data Policy</h2>

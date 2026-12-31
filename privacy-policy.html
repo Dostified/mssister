@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — MS Sister App</title>
-    <meta name="description" content="Privacy Policy for MS Sister (com.mukesh.mssister). Read how we protect your menstrual health data with hardware AES-256 encryption and zero-knowledge Google Drive backup.">
+    <meta name="description" content="Privacy Policy for MS Sister (com.mukesh.mssister). Read how we protect your menstrual health data with AES-256 encryption and optional Google Drive backup.">
     <link rel="icon" type="image/png" href="assets/mssister1.png">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -41,7 +41,7 @@
     <div class="container">
         <div class="legal-content">
             <div class="highlight-box">
-                <b>Summary:</b> MS Sister is built on a <b>Zero-Server, Privacy-First Architecture</b>. Your menstrual cycle dates, daily symptom logs, offline Care Chat conversations, and API keys are stored locally on your device using hardware-backed AES-256-GCM encryption. Care Chat conversations remain strictly offline on your device and are never backed up to Google Drive or developer servers. If you voluntarily enable an optional external AI API key, chat prompts and your cycle/profile summary are shared directly with the specific AI provider you select.
+                <b>Summary:</b> Your cycle records, symptom logs, Care Chat conversations and AI keys are stored encrypted on your phone. The developer keeps a small account and license record in Google Firebase (see section 2), and receives an AI reply only if you report it. Health logs leave your phone only if you use Google Drive backup or turn on an AI provider.
             </div>
 
             <h2>1. Introduction</h2>
@@ -51,12 +51,13 @@
 
             <h2>2. Data Collection, Local Storage & Offline Chats</h2>
             <p>
-                MS Sister operates locally on your Android device without any developer backend database:
+                Your health records are kept on your Android device. The developer's database (Google Firebase) holds only the account, license and report data described here:
             </p>
             <ul>
                 <li><b>Personal Health Data:</b> Cycle start/end dates, period durations, flow intensity levels, pain scores, pain locations, moods, physical symptoms, remedies, medications, doctor notes, and sister profile information (name, birth date/year, optional avatar) are stored locally in hardware-encrypted <code>EncryptedSharedPreferences</code>.</li>
                 <li><b>Offline-Only Care Chat History:</b> All Care Chat sessions remain strictly offline on your device inside encrypted local storage. Chat history is never uploaded to developer servers, never included in Google Drive backups, and excluded from Android OS cloud backups.</li>
                 <li><b>No Third-Party Ads or Analytics Telemetry:</b> We do not track your app activity, serve targeted behavioral health advertising, or sell your health data.</li>
+                <li><b>License &amp; Account Record:</b> We keep your email address, name, profile photo link, license type and expiry date, and device identifiers (Android ID and a hashed hardware ID) in Google Firebase to give licenses and to block misuse of an account or phone. No period or health data is stored there. Write to the support email below to have this record deleted.</li>
                 <li><b>Account Information:</b> Signing in with Google retrieves your name, email address, and profile photo solely for account identity and optional Google Drive AppData backup. You may mask your email display inside Settings at any time.</li>
             </ul>
 
@@ -88,7 +89,7 @@
             <h3>How Drive Data is Synced</h3>
             <ol style="margin-left: 20px; margin-bottom: 16px;">
                 <li>Before syncing, MS Sister packages only your profiles, cycle records, daily logs, and app preferences into a JSON payload. <b>Chat history and AI API keys are never included.</b></li>
-                <li>The payload is encrypted on your phone using <b>Android KeyStore AES-256-GCM</b> hardware encryption.</li>
+                <li>The backup is encrypted with AES-256-GCM on your phone before upload, with a key the app derives from your account email. It is kept in a hidden app folder in your own Google Drive, so your Google Account is what protects it. It is not end-to-end encryption with a password only you know.</li>
                 <li>The encrypted payload is uploaded directly via HTTPS to your personal, hidden Google Drive App Data folder.</li>
                 <li>When restoring data, the encrypted backup is fetched directly from your Drive and decrypted locally without overwriting local offline chat history.</li>
             </ol>
@@ -98,7 +99,7 @@
                 MS Sister's use and transfer to any other app of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener" style="color: #1A73E8; font-weight: bold;">Google API Services User Data Policy</a>, including the <b>Limited Use requirements</b>.<br><br>
                 Specifically:
                 <ul style="margin-top: 8px; margin-bottom: 0;">
-                    <li>Google Drive data is never transmitted to MS Sister developer servers (we maintain no backend database).</li>
+                    <li>Your Google Drive backup is never sent to the developer's servers.</li>
                     <li>Google Drive data is never used for advertisements, marketing, or behavioral profiling.</li>
                     <li>Google Drive data is never shared with third parties or used for machine learning model training.</li>
                 </ul>
@@ -109,8 +110,10 @@
                 We apply strict on-device safeguards and request permissions only when needed for core user features:
             </p>
             <ul>
-                <li><b>Hardware-Backed AES-256-GCM Encryption & App Lock:</b> All stored records use Android KeyStore AES-256-GCM encryption, optional Biometric lock, and discreet launcher icons.</li>
-                <li><b>Alerts & Screen Overlay Permissions:</b> Optional permissions for Notifications (<code>POST_NOTIFICATIONS</code>), Screen Pop-Ups (<code>SYSTEM_ALERT_WINDOW</code>), Full-Screen Reminders (<code>USE_FULL_SCREEN_INTENT</code>), and Alarms (<code>SCHEDULE_EXACT_ALARM</code>) are used strictly to deliver cycle alerts, pre-period nutrition reminders, and celebration pop-ups you configure.</li>
+                <li><b>On-device encryption & App Lock:</b> Records stored on your phone are encrypted with an Android KeyStore AES-256-GCM key. You can add an app lock that uses your fingerprint, face or screen lock, and choose a different launcher icon.</li>
+                <li><b>Notifications:</b> The optional notification permission (<code>POST_NOTIFICATIONS</code>) is used to send the cycle reminders and greetings you turn on.</li>
+                <li><b>Purchase protection:</b> To protect paid plans, the app checks on your phone whether a known purchase-patching app or hooking tool is present. The list of your apps is not collected or sent.</li>
+                <li><b>Reported AI replies:</b> When you tap Report on an AI reply and submit it, that reply, the model name, your reason and the app version are sent to the developer and used to improve safety. Your own messages are not included. The reply can mention health details.</li>
                 <li><b>Doctor PDF Report Generation:</b> A4 PDF reports are generated locally on your device cache and remain private unless you manually print, save to Downloads, or share them.</li>
             </ul>
 
@@ -125,7 +128,8 @@
             </p>
             <ul>
                 <li><b>Local Deletion:</b> Delete individual profiles, PDF reports, chat sessions, or API keys inside the app, or clear app data/uninstall to permanently erase all local records.</li>
-                <li><b>Google Drive Deletion & OAuth Revocation:</b> Delete encrypted app backups via <b>Google Drive &gt; Settings &gt; Manage Apps</b> or revoke OAuth access at any time on your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Security Page</a>.</li>
+                <li><b>Delete your account:</b> In the app, open Settings and tap <b>Delete account</b>. This removes your license record, sign-in, Google Drive backup and the data on your phone. You can also <a href="delete-account.html">request deletion on the web</a>.</li>
+                <li><b>Google Drive Deletion & OAuth Revocation:</b> Delete app backups via <b>Google Drive &gt; Settings &gt; Manage Apps</b> or revoke OAuth access at any time on your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Security Page</a>.</li>
             </ul>
 
             <h2>8. Children's Privacy & Age Requirements</h2>
